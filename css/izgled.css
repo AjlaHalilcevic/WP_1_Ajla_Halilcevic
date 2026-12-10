@@ -368,3 +368,48 @@ button:hover
 {
     background-color: #2f6690;
 }
+
+.bingo-content
+{
+    background-color: white;
+    padding: 15px;
+}
+
+.bingo-tabela
+{
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    margin: 25px 0;
+}
+
+.bingo-tabela td
+{
+    width: 20%;
+    height: 90px;
+    padding: 12px;
+    border: 1px solid #b8c9db;
+    background-color: #f0f4f8;
+    text-align: center;
+    vertical-align: middle;
+    font-size: 13px;
+    color: #334155;
+    overflow-wrap: break-word;
+}
+
+.bingo-tabela td:hover
+{
+    background-color: #dce8f3;
+}
+
+.bingo-tabela .slobodno-polje
+{
+    background-color: #17365d;
+    color: white;
+    font-weight: bold;
+}
+
+.bingo-content h2
+{
+    text-align: center;
+}

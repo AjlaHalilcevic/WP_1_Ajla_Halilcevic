@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>Bingo - Student Fun Zone</title>
+		<link rel="stylesheet" href="css/izgled.css" type="text/css">
+        <link rel="icon" href="favicon.ico">
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    </head>
+    <body>
+        <header>
+			<a href="index.html">
+				<img src="slike/logo-ipi.png" alt="Kursevi IPI">
+			</a>
+			<nav>
+				<ul>
+					<li><a href="index.html">O kursevima</a></li>
+					<li><a href="popis.html">Popis kurseva</a></li>
+					<li><a href="raspored.html">Raspored kurseva</a></li>
+					<li class="dropdown">
+						<a href="StudentFunZone.html">Student Fun Zone &#9662;</a>
+						<ul class="submenu">
+							<li><a href="bingo.html">Bingo</a></li>
+							<li><a href="kviz.html">Kviz</a></li>
+							<li><a href="whiteboard.html">Whiteboard</a></li>
+							<li><a href="visualboard.html">Visual Board</a></li>
+							<li><a href="kanban.html">Kanban Board</a></li>
+							<li><a href="akvarijum.html">Akvarijum</a></li>
+						</ul>
+					</li>
+					<li><a href="kontakt.html">Kontakt</a></li>
+				</ul>
+			</nav>
+		</header>
+		<article>
+<div id="contentToConvert" class="bingo-content">
+
+		<h2>Studentski Bingo</h2>
+		<p> Pronađite osobe koje odgovaraju opisima u tabeli.</p>
+
+		<table class="bingo-tabela">
+			<tr>
+				<td>Putovao je van zemlje.</td>
+				<td>Letio je avionom.</td>
+				<td>Ima više od troje braće i sestara.</td>
+				<td>Ima pet kućnh ljubimaca.</td>
+				<td>Voli jesti kisele krastavce.</td>
+			</tr>
+
+			<tr>
+				<td>Igra košarku.</td>
+				<td>Voli Disneyjeve crtane filmove.</td>
+				<td>Voli crtati.</td>
+				<td>Voli HTML.</td>
+				<td>Zna roniti.</td>
+			</tr>
+
+			<tr>
+				<td>Omiljena boja je narandžasta.</td>
+				<td>Ne voli plažu.</td>
+				<td class="slobodno-polje">SLOBODAN PROSTOR</td>
+				<td>Dobar je u matematici.</td>
+				<td>Nema kućne ljubimce.</td>
+			</tr>
+
+			<tr>
+				<td>Ne voli čokoladu.</td>
+				<td>Boji se pauka.</td>
+				<td>Voli peći kolačiće.</td>
+				<td>Svira instrument.</td>
+				<td>Alergičan je na mačke ili pse.</td>
+			</tr>
+
+			<tr>
+				<td>Slavi rođe4ndan u oktobru.</td>
+				<td>Voli jesti sir.</td>
+				<td>Igra online igre.</td>
+				<td>Ne voli pizzu.</td>
+				<td>Voli pjevati.</td>
+			</tr>
+		</table>
+
+		<h3>Pravila igre</h3>
+		<p>Skupi 5 potpisa zaredom - BINGO!</p>
+		<p>Svaka osoba može staviti inicijale na vaš papir samo dva puta.</p>
+
+	</div>
+
+	<button type="button" onclick="generatePDF()">
+		Preuzmi kao PDF
+	</button>
+
+        </article>
+        <footer>&copy; Internacionalna poslovno-informaciona akademija Tuzla</footer>
+
+		<script>
+		function generatePDF()
+		{
+			const tabela = document.querySelector("#contentToConvert table");
+			
+			if (!tabela)
+        	{
+            	alert("Bingo tabela nije pronađena.");
+            	return;
+        	}
+
+        	let sadrzaj = `
+            	<div style="width: 100%; 
+							margin: 0; 
+							padding: 15px;
+                        	box-sizing: border-box;
+							position: relative;
+							left: 0;
+							top: 0;
+							transform: none; 
+							background-color: white;
+                        	font-family:Arial; 
+							color:#17365d;">
+
+                	<h1 style="text-align:center; font-size:26px;
+                    	       margin:0 0 20px 0;">
+                    	Studentski Bingo
+                	</h1>
+
+                	<p style="font-size:14px; color:#333;">
+                    	Pronađite osobe koje odgovaraju opisima u tabeli.
+                	</p>
+
+               	 	<table style="width:100%; border-collapse:collapse;
+                    		      table-layout:fixed; margin:20px 0;">
+			`;
+
+        	for (let i = 0; i < tabela.rows.length; i++)
+        	{
+            	sadrzaj += "<tr>";
+
+            	for (let j = 0; j < tabela.rows[i].cells.length; j++)
+            	{
+                	const tekst = tabela.rows[i].cells[j].textContent;
+
+                	let pozadina = "#edf2f7";
+                	let boja = "#17365d";
+
+                	if (i === 2 && j === 2)
+                	{
+                    	pozadina = "#17365d";
+                    	boja = "#ffffff";
+                	}
+
+                	sadrzaj += `
+                    	<td style="width:20%; height:100px;
+                        	       border:1px solid #9aafc5;
+                            	   padding:8px; font-size:13px;
+                               	text-align:center;
+                               	vertical-align:middle;
+                               	box-sizing:border-box;
+                               	background-color:${pozadina};
+                               	color:${boja};">
+                    		${tekst}
+                    	</td>
+                	`;
+            	}
+
+            sadrzaj += "</tr>";
+        }
+
+        sadrzaj += `
+                </table>
+
+                <h3 style="font-size:18px; color:#17365d;">
+                    Pravila igre
+                </h3>
+
+                <p style="font-size:14px; color:#333;">
+                    Skupi 5 potpisa zaredom - BINGO!
+                </p>
+
+                <p style="font-size:14px; color:#333;">
+                    Svaka osoba može staviti inicijale na vaš papir
+                    samo dva puta.
+                </p>
+            </div>
+        `;
+
+        const options = {
+            margin: [10, 10, 10, 10],
+            filename: "Bingo.pdf",
+
+            image: {
+                type: "jpeg",
+                quality: 0.98
+            },
+
+            html2canvas: {
+                scale: 2,
+                scrollX: 0,
+                scrollY: 0,
+				x: 0,
+				y: 0,
+                backgroundColor: "#ffffff" 
+            },
+
+            jsPDF: {
+                unit: "mm",
+                format: "a4",
+                orientation: "portrait"
+            }
+        };
+
+        window.scrollTo(0, 0);
+
+        html2pdf().set(options).from(sadrzaj)
+		.toContainer()
+		.then(function()
+		{
+			this.prop.container.style.left = "0";
+			this.prop.container.style.right = "auto";
+			this.prop.container.style.top = "0";
+			this.prop.container.style.margin = "0";
+			this.prop.container.style.transform = "none";
+		})
+		.save()
+		
+            .catch(function(error)
+            {
+                console.error(error);
+                alert("Greška pri generisanju PDF-a.");
+            });
+    }
+		</script>
+    </body>
+</html>
