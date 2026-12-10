@@ -543,3 +543,104 @@ button:hover
 {
     display: none;
 }
+
+.whiteboard-content
+{
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.whiteboard-content h2
+{
+    text-align: center;
+    color: #17365d;
+}
+
+.whiteboard-content > p
+{
+    text-align: center;
+    color: #334155;
+    line-height: 1.6;
+}
+
+.whiteboard-toolbar
+{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background-color: #edf2f7;
+    border: 1px solid #ccd8e5;
+    padding: 15px;
+    margin: 25px 0 15px;
+    border-radius: 10px;
+}
+
+.whiteboard-toolbar label
+{
+    color: #17365d;
+    font-size: 14px;
+    font-weight: bold;
+    width: auto;
+    margin: 0;
+}
+
+.whiteboard-toolbar input[type="color"]
+{
+    width: 40px;
+    height: 32px;
+    padding: 2px;
+    margin: 0;
+    cursor: pointer;
+}
+
+.whiteboard-toolbar input[type="range"]
+{
+    width: 100px;
+    margin: 0;
+    accent-color: #17365d;
+    cursor: pointer;
+}
+
+.whiteboard-content button
+{
+    background-color: #17365d;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 18px;
+    margin: 0;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.whiteboard-content button:hover
+{
+    background-color: #285580;
+}
+
+.whiteboard-content #board
+{
+    display: block;
+    width: 100%;
+    height: auto;
+    background-color: white;
+    border: 2px solid #ccd8e5;
+    box-sizing: border-box;
+    border-radius: 5px;
+    touch-action: none;
+    cursor: url('../slike/marker.png') 0 30, crosshair;
+}
+
+.whiteboard-dugmad
+{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 25px;
+    margin-bottom: 20px;
+}
