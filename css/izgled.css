@@ -413,3 +413,133 @@ button:hover
 {
     text-align: center;
 }
+
+.kviz-content
+{
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.kviz-content h2
+{
+    text-align: center;
+    color: #17365d;
+}
+
+.kviz-content > p
+{
+    text-align: center;
+    color: #334155;
+    line-height: 1.6;
+}
+
+.kviz-pitanje
+{
+    background-color: #edf2f7;
+    border: 1px solid #ccd8e5;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 25px 0;
+}
+
+.kviz-pitanje h3
+{
+    color: #17365d;
+    font-size: 17px;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.kviz-pitanje label
+{
+    display: block;
+    padding: 10px;
+    margin: 5px 0;
+    border-radius: 5px;
+    color: #334155;
+    cursor: pointer;
+    text-align: left;
+    overflow-wrap: break-word;
+}
+
+.kviz-pitanje label:hover
+{
+    background-color: #dce8f3;
+}
+
+.kviz-pitanje input
+{
+    margin-right: 8px;
+    width: auto;
+    accent-color: #17365d;
+}
+
+.kviz-dugmad
+{
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.kviz-dugmad button
+{
+    background-color: #17365d;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    margin: 0;
+}
+
+.kviz-dugmad button:hover
+{
+    background-color: #285580;
+}
+
+.kviz-dugmad button:last-child
+{
+    background-color: #64748b;
+}
+
+.kviz-dugmad button:last-child:hover
+{
+    background-color: #475569;
+}
+
+.kviz-pitanje label.tacan-odgovor
+{
+    background-color: #dcfce7;
+    color: #166534;
+    font-weight: bold;
+}
+
+.kviz-pitanje label.netacan-odgovor
+{
+    background-color: #fee2e2; 
+    color: #991b1b;
+    font-weight: bold;
+
+}
+
+.kviz-content #result
+{
+    background-color: #e8eff6;
+    color: #17365d;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+    padding: 18px;
+    margin-top: 25px;
+    border-radius: 8px;
+}
+
+.kviz-content #result:empty
+{
+    display: none;
+}
