@@ -1377,3 +1377,31 @@ button:hover
         gap: 10px;
     }
 }
+
+#emailModal .kanban-modal-buttons #cancelEmailBtn
+{
+    background-color: #64748b;
+}
+
+#emailModal .kanban-modal-buttons #cancelEmailBtn:hover
+{
+    background-color: #475569;
+}
+
+#emailModal:has(.kanban-modal-buttons) input[type="email"]
+{
+    width: 100%;
+    padding: 12px;
+    margin-top: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+#emailModal:has(.kanban-modal-buttons) input[type="email"]:focus
+{
+    outline: none;
+    border-color: #285580;
+    box-shadow: 0 0 0 2px rgba(40, 85, 128, 0.15);
+}
