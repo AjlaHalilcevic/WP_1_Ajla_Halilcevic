@@ -73,6 +73,10 @@ canvas.addEventListener("touchstart", (e) => {
     startDraw(e);
 }, {passive: false});
 
+canvas.addEventListener("touchmove", (e) => {
+    e.preventDefault();
+    draw(e);
+}, { passive: false });
 canvas.addEventListener("touchend", endDraw);
 canvas.addEventListener("touchcancel", endDraw);
 
@@ -125,4 +129,98 @@ saveBtn.addEventListener("click", (e) => {
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+});
+
+const savePdfBtn = document.getElementById("savePdfBtn");
+
+savePdfBtn.addEventListener("click", function (e) {
+
+    e.preventDefault();
+
+    console.log("PDF dugme je aktivirano.");
+
+    try {
+
+        if (!window.jspdf) {
+            throw new Error("jsPDF biblioteka nije ucitana.");
+        }
+
+        const { jsPDF } = window.jspdf;
+
+        const pdf = new jsPDF("landscape", "mm", "a4");
+
+        const image = prepareImage();
+
+        pdf.addImage(image, "PNG", 15, 25, 267, 148.33);
+
+        pdf.save("whiteboard_crtez.pdf");
+
+        console.log("PDF je uspjesno kreiran.");
+
+    } catch (error) {
+
+        console.error("Greska pri kreiranju PDF-a:", error);
+
+        alert("PDF nije kreiran: " + error.message);
+
+    }
+
+});
+
+const emailBtn = document.getElementById("emailBtn");
+const emailModal = document.getElementById("emailModal");
+const emailAddress = document.getElementById("emailAddress");
+const emailForm = document.getElementById("emailForm");
+const cancelEmailBtn = document.getElementById("cancelEmailBtn");
+
+emailBtn.addEventListener("click", () => {
+    emailModal.style.display = "flex";
+    emailAddress.value = "";
+    emailAddress.focus();
+});
+
+function closeEmailModal() {
+    emailModal.style.display = "none";
+    emailForm.reset();
+}
+
+cancelEmailBtn.addEventListener("click", () => {
+    closeEmailModal();
+});
+
+emailForm.addEventListener("submit", (e) => {
+
+    e.preventDefault();
+
+    const email = emailAddress.value.trim();
+
+    const subject = "Interaktivni Whiteboard";
+
+    const body =
+        "Poštovani,\n\n" +
+        "Šaljem Vam crtež kreiran pomoću " +
+        "Interaktivnog Whiteboarda.\n\n" +
+        "Lijep pozdrav!";
+
+    const mailtoLink = 
+        "mailto:" + encodeURIComponent(email) +
+        "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(body);
+
+        savePdfBtn.click();
+        closeEmailModal();
+
+        window.location.href = mailtoLink;
+});
+
+emailModal.addEventListener("click", (e) => {
+    if (e.target === emailModal) {
+        closeEmailModal();
+    }
+});
+
+document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+        closeEmailModal();
+    }
 });

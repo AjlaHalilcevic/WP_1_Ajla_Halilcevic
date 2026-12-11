@@ -80,9 +80,45 @@
             </div>
         
         </div>
+
+        <div id="emailModal" class="whiteboard-modal">
+
+            <div class="whiteboard-modal-content">
+
+                <h3>Pošalji crtež mailom</h3>
+                <p>Unesite e-mail adresu primaoca.</p>
+
+                <form id="emailForm">
+                    <label for="emailAdress">
+                        E-mail adresa:
+                    </label>
+
+                    <input type="email"
+                            id="emailAddress"
+                            placeholder="primjer@gmail.com"
+                            required>
+
+                    <p>Preuzeti PDF potrebno je ručno dodati kao prilog u e-mail poruku.</p>
+
+                    <div class="whiteboard-modal-dugmad">
+
+                        <button type="submit" id="sendEmailBtn">
+                            Pošalji
+                        </button>
+
+                        <button type="button" id="cancelEmailBtn">
+                            Poništi
+                        </button>
+                    
+                    </div>
+                </form>
+            </div>
+        </div>
     
         </article>
         <footer>&copy; Internacionalna poslovno-informaciona akademija Tuzla</footer>
+
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
         <script src="js/whiteboard.js"></script>
 
