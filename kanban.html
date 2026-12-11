@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>Kanban Board - Student Fun Zone</title>
+		<link rel="stylesheet" href="css/izgled.css" type="text/css" />
+        <link rel="icon" href="favicon.ico" />
+    </head>
+    <body>
+        <header>
+			<a href="index.html">
+				<img src="slike/logo-ipi.png" alt="Kursevi IPI">
+			</a>
+			<nav>
+				<ul>
+					<li><a href="index.html">O kursevima</a></li>
+					<li><a href="popis.html">Popis kurseva</a></li>
+					<li><a href="raspored.html">Raspored kurseva</a></li>
+					<li class="dropdown">
+						<a href="StudentFunZone.html">Student Fun Zone &#9662;</a>
+						<ul class="submenu">
+							<li><a href="bingo.html">Bingo</a></li>
+							<li><a href="kviz.html">Kviz</a></li>
+							<li><a href="whiteboard.html">Whiteboard</a></li>
+							<li><a href="visualboard.html">Visual Board</a></li>
+							<li><a href="kanban.html">Kanban Board</a></li>
+							<li><a href="akvarijum.html">Akvarijum</a></li>
+						</ul>
+					</li>
+					<li><a href="kontakt.html">Kontakt</a></li>
+				</ul>
+			</nav>
+		</header>
+		<article>
+
+            <div class="kanban-content">
+
+                <h2>Interaktivni Kanban Board</h2>
+
+                <p>Organizujte svoje obaveze, upravljajte zadacima i pratite napredak njihovog izvršavanja.</p>
+
+                <div class="kanban-toolbar">
+
+                    <button type="button" id="addTaskBtn">
+                        + Dodaj zadatak
+                    </button>
+
+                    <button type="button" id="saveBoardBtn">
+                        Snimi kao PNG
+                    </button>
+
+                    <button type="button" id="clearBoardBtn">
+                        Očisti ploču
+                    </button>
+
+                </div>
+
+                <div id="kanbanBoard" class="kanban-board">
+
+                    <div class="kanban-column" data-status="todo">
+
+                        <h3>To Do</h3>
+
+                        <p class="task-count">0 zadataka</p>
+
+                        <div class="taskList">
+
+                        </div>
+
+                    </div>
+
+                    <div class="kanban-column" data-status="progress">
+
+                        <h3>In Progress</h3>
+
+                        <p class="task-count">0 zadataka</p>
+
+                        <div class="taskList"></div>
+
+                    </div>
+
+                    <div class="kanban-column" data-status="done">
+
+                        <h3>Done</h3>
+
+                        <p class="task-count">0 zadataka</p>
+
+                        <div class="taskList"></div>
+
+                    </div>
+
+                </div>
+
+                <p class="kanban-upute">
+                    Povucite zadatke mišem između kolona
+                    kako biste promijenili njihov status.
+                </p>
+
+                <div class="kanban-export">
+
+                <button type="button" id="savePdfBtn">
+                    Snimi kao PDF
+                </button>
+
+                <button type="button" id="emailBtn">
+                    Pošalji mailom
+                </button>
+
+                </div>
+
+            </div>
+        
+        </article>
+
+        <div id="taskModal" class="whiteboard-modal">
+
+            <div class="whiteboard-modal-content">
+
+                <h3>Dodaj novi zadatak</h3>
+
+                <label for="taskInput">
+                    Unesite naziv zadatka:
+                </label>
+
+                <input
+                    type="text"
+                    id="taskInput"
+                    placeholder="Npr. Završiti projekat..."
+                    maxlength="200"
+                >
+
+                <div class="kanban-modal-buttons">
+
+                    <button type="button" id="modalAdd">
+                        Dodaj
+                    </button>
+
+                    <button type="button" id="modalCancel">
+                        Poništi
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div id="clearModal" class="whiteboard-modal">
+
+            <div class="whiteboard-modal-content">
+
+                <h3>Očisti cijelu ploču?</h3>
+
+                <p>Da li ste sigurni da želite obrisati sve zadatke?
+                    Ova se radnja ne može poništiti.</p>
+
+                <div class="kanban-modal-buttons">
+
+                    <button type="button" id="clearYes">
+                        Očisti
+                    </button>
+
+                    <button type="button" id="clearNo">
+                        Poništi
+                    </button>
+
+                </div>    
+
+            </div>
+
+        </div>
+
+        <footer>&copy; Internacionalna poslovno-informaciona akademija Tuzla</footer>
+
+        <script src="js/kanban.js"></script>
+
+    </body>
+</html>
