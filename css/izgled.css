@@ -1050,3 +1050,37 @@ button:hover
     width: 140px;
     height: auto;
 }
+
+.visualboard-modal-buttons
+{
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.visualboard-modal-buttons button
+{
+    background-color: #17365d;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    cursor: pointer;
+    width: auto;
+}
+
+.visualboard-modal-buttons button:hover
+{
+    background-color: #285580;
+}
+
+.visualboard-modal-buttons #cancelEmailBtn
+{
+    background-color: #64748b;
+}
+
+.visualboard-modal-buttons #cancelEmailBtn:hover
+{
+    background-color: #475569;
+}
