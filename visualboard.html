@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>Visual Board - Student Fun Zone</title>
+		<link rel="stylesheet" href="css/izgled.css" type="text/css" />
+        <link rel="icon" href="favicon.ico" />
+    </head>
+    <body>
+        <header>
+			<a href="index.html">
+				<img src="slike/logo-ipi.png" alt="Kursevi IPI">
+			</a>
+			<nav>
+				<ul>
+					<li><a href="index.html">O kursevima</a></li>
+					<li><a href="popis.html">Popis kurseva</a></li>
+					<li><a href="raspored.html">Raspored kurseva</a></li>
+					<li class="dropdown">
+						<a href="StudentFunZone.html">Student Fun Zone &#9662;</a>
+						<ul class="submenu">
+							<li><a href="bingo.html">Bingo</a></li>
+							<li><a href="kviz.html">Kviz</a></li>
+							<li><a href="whiteboard.html">Whiteboard</a></li>
+							<li><a href="visualboard.html">Visual Board</a></li>
+							<li><a href="kanban.html">Kanban Board</a></li>
+							<li><a href="akvarijum.html">Akvarijum</a></li>
+						</ul>
+					</li>
+					<li><a href="kontakt.html">Kontakt</a></li>
+				</ul>
+			</nav>
+		</header>
+		<article>
+            <div class="visualboard-content">
+
+		<h2>Interaktivni Visual Board</h2>
+		<p> Organizujte svoje ideje, ciljeve i inspiraciju na jednom mjestu pomoću interaktivne vizuelne ploče.</p>
+        
+        <div class="visualboard-toolbar">
+            
+            <button type="button" id="addNoteBtn">
+                + Post-it
+            </button>
+
+            <button type="button" id="addImageBtn">
+                + Slika
+            </button>
+
+            <button type="button" id="addQuoteBtn">
+                + Citat
+            </button>
+
+            <button type="button" id="saveBtn">
+                Sačuvaj
+            </button>
+
+            <button type="button" id="loadBtn">
+                Učitaj
+            </button>
+
+            <button type="button" id="clearBtn">
+                Očisti ploču
+            </button>
+
+        </div>
+
+        <p class="visualboard-update">
+            Dodajte bilješke, slike i citate te ih premještajte pomoću miša.
+        </p>
+
+        <div id="board"></div>
+
+        <div class="visualboard-dugmad">
+
+            <button type="button" id="savePdfBtn">
+                Snimi kao PDF
+            </button>
+
+            <button type="button" id="emailBtn">
+                Pošalji mailom
+            </button>
+        </div>
+    </div>
+        
+        </article>
+        <footer>&copy; Internacionalna poslovno-informaciona akademija Tuzla</footer>
+
+        <script src="js/visualboard.js"></script>
+
+    </body>
+</html>

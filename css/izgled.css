@@ -739,3 +739,314 @@ button:hover
 {
     background-color: #475569;
 }
+
+.visualboard-content
+{
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.visualboard-content h2
+{
+    text-align: center;
+    color: #17365d;
+}
+
+.visualboard-content > p
+{
+    text-align: center;
+    color: #334155;
+    line-height: 1.6;
+}
+
+.visualboard-toolbar
+{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    background-color: #edf2f7;
+    border: 1px solid #ccd8e5;
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 25px;
+    margin-bottom: 15px;
+}
+
+.visualboard-content button
+{
+    background-color: #17365d;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-size: 14px;
+    cursor: pointer;
+    margin: 0;
+    width: auto;
+    transition: background-color 0.2;
+}
+
+.visualboard-content button:hover
+{
+    background-color: #285580;
+}
+
+.visualboard-toolbar #clearBtn
+{
+    background-color: #64748b;
+}
+
+.visualboard-toolbar #clearBtn:hover
+{
+    background-color: #475569;
+}
+
+.visualboard-content .visualboard-upute
+{
+    font-size: 13px;
+    color: #64748b;
+    margin-bottom: 15px;
+}
+
+.visualboard-content #board
+{
+    position: relative;
+    width: 100%;
+    height: 550px;
+    background-color: #dce7f1;
+    background-image: radial-gradient(#b3c5d7 1px, transparent 1px);
+    background-size: 20px 20px;
+    border: 2px solid #ccd8e5;
+    border-radius: 10px;
+    box-sizing: border-box;
+    overflow: hidden;
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.visualboard-content .note,
+.visualboard-content .quote,
+.visualboard-content .pinned-img
+{
+    position: absolute;
+    padding: 15px;
+    border-radius: 8px;
+    cursor: move;
+    box-sizing: border-box;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    overflow-wrap: break-word;
+    color: #334155;
+}
+
+.visualboard-content .note.color1
+{
+    background-color: #fdfd96;
+}
+
+.visualboard-content .note.color2
+{
+    background-color: #ffb6b9;
+}
+
+.visualboard-content .note.color3
+{
+    background-color: #c6f1e7;
+}
+
+.visualboard-content .note.color4
+{
+    background-color: #f6d6ad;
+}
+
+.visualboard-content .note.color5
+{
+    background-color: #d4a5a5;
+}
+
+.visualboard-content .note.color6
+{
+    background-color: #b5ead7;
+}
+
+.visualboard-content .note
+{
+    width: 160px;
+    min-height: 110px;
+    padding-top: 30px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.visualboard-content .quote
+{
+    width: 220px;
+    background-color: #ffffff;
+    color: #17365d;
+    font-family: Georgia, serif;
+    font-style: italic;
+    text-align: center;
+    padding-top: 30px;
+    line-height: 1.5;
+}
+
+.visualboard-content .pinned-img
+{
+    background-color: white;
+    padding: 25px 10px 10px;
+}
+
+.visualboard-content .pinned-img img
+{
+    display: block;
+    width: 140px;
+    height: auto;
+    margin: 0;
+    border-radius: 5px;
+}
+
+.visualboard-content .delete-btn
+{
+    position: absolute;
+    top: 3px;
+    right: 5px;
+    background: transparent;
+    color: #991b1b;
+    border: none;
+    padding: 2px 6px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: none;
+    width: auto;
+}
+
+.visualboard-content .delete-btn:hover
+{
+    background-color: transparent;
+    color: #dc2626;
+    transform: scale(1.15);
+}
+
+.visualboard-content [contenteditable="true"]:focus
+{
+    outline: 1px dashed #17365d;
+}
+
+.visualboard-dugmad
+{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 25px;
+    margin-bottom: 20px;
+}
+
+.visualboard-content .editable-content
+{
+    cursor: text;
+    min-height: 45px;
+    outline: none;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.visualboard-content .editable-content:focus
+{
+    outline: 1px dashed #17365d;
+    border-radius: 3px;
+}
+
+.visualboard-content .note,
+.visualboard-content .quote,
+.visualboard-content .pinned-img
+{
+    user-select: none;
+}
+
+.visualboard-content .editable-content
+{
+    user-select: text;
+}
+
+.visualboard-content .pinned-img img
+{
+    user-select: none;
+    -webkit-user-drag: none;
+}
+.visualboard-content #board
+{
+    display: block;
+    position: relative;
+    width: 100%;
+    height: 550px;
+    overflow: hidden;
+}
+
+.visualboard-content #board > .note,
+.visualboard-content #board > .quote,
+.visualboard-content #board > .pinned-img
+{
+    position: absolute;
+    display: block;
+    float: none;
+    margin: 0;
+    cursor: move;
+}
+
+.visualboard-content #board > .note
+{
+    width: 160px;
+    min-height: 110px;
+    padding: 30px 15px 15px;
+    background-color: #fdfd96;
+}
+
+.visualboard-content #board > .note.color1
+{
+    background-color: #fdfd96;
+}
+
+.visualboard-content #board > .note.color2
+{
+    background-color: #ffb6b9;
+}
+
+.visualboard-content #board > .note.color3
+{
+    background-color: #c6f1e7;
+}
+
+.visualboard-content #board > .note.color4
+{
+    background-color: #f6d6ad;
+}
+
+.visualboard-content #board > .note.color5
+{
+    background-color: #d4a5a5;
+}
+
+.visualboard-content #board > .note.color6
+{
+    background-color: #b5ead7;
+}
+
+.visualboard-content #board > .quote
+{
+    width: 220px;
+}
+
+.visualboard-content #board > .pinned-img
+{
+    width: 160px;
+}
+
+.visualboard-content #board > .pinned-img img
+{
+    width: 140px;
+    height: auto;
+}
