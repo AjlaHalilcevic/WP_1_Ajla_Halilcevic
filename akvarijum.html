@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>Akvarijum - Student Fun Zone</title>
+		<link rel="stylesheet" href="css/izgled.css" type="text/css" />
+        <link rel="icon" href="favicon.ico" />
+    </head>
+    <body>
+        <header>
+			<a href="index.html">
+				<img src="slike/logo-ipi.png" alt="Kursevi IPI">
+			</a>
+			<nav>
+				<ul>
+					<li><a href="index.html">O kursevima</a></li>
+					<li><a href="popis.html">Popis kurseva</a></li>
+					<li><a href="raspored.html">Raspored kurseva</a></li>
+					<li class="dropdown">
+						<a href="StudentFunZone.html">Student Fun Zone &#9662;</a>
+						<ul class="submenu">
+							<li><a href="bingo.html">Bingo</a></li>
+							<li><a href="kviz.html">Kviz</a></li>
+							<li><a href="whiteboard.html">Whiteboard</a></li>
+							<li><a href="visualboard.html">Visual Board</a></li>
+							<li><a href="kanban.html">Kanban Board</a></li>
+							<li><a href="akvarijum.html">Akvarijum</a></li>
+						</ul>
+					</li>
+					<li><a href="kontakt.html">Kontakt</a></li>
+				</ul>
+			</nav>
+		</header>
+		<article>
+
+            <div class="aquarium-content">
+
+                <h2>Interaktivni Akvarijum</h2>
+
+                <p>Kreirajte vlastiti podvodni svijet, dodajte 
+                različite vrste riba i biljaka, uredite
+                akvarijum i brinite o njegovim stanovnicima.</p>
+
+                <div class="aquarium-stats">
+
+                    <div class="aquarium-stat">
+
+                        <span id="fishCount">0</span>
+
+                        <p>Broj riba</p>
+
+                    </div>
+
+                    <div class="aquarium-stat">
+
+                        <span id="plantCount">0</span>
+
+                        <p>Broj biljaka</p>
+
+                    </div>
+
+                    <div class="aquarium-stat">
+
+                        <span id="feedingCount">0</span>
+
+                        <p>Broj hranjenja</p>
+
+                    </div>
+
+                </div>
+
+                <div class="aquarium-toolbar">
+
+                    <button type="button" id="addFishBtn">
+                        Dodaj ribu
+                    </button>
+
+                    <button type="button" id="addPlantBtn">
+                        Dodaj biljku
+                    </button>
+
+                    <button type="button" id="feedFishBtn">
+                        Nahrani ribe
+                    </button>
+
+                    <button type="button" id="backgroundBtn">
+                        Promijeni pozadinu
+                    </button>
+
+                </div>
+
+                <div id="aquarium">
+
+                    <div id="aquariumZones">
+
+                        <div class="aquarium-zone surface-zone">
+                            Površina
+                        </div>
+
+                        <div class="aquarium-zone middle-zone">
+                            Sredina
+                        </div>
+
+                        <div class="aquarium-zone bottom-zone">
+                            Dno
+                        </div>
+
+                    </div>
+
+                    <div id="sand"></div>
+
+                    <div id="bubbleLayer"></div>
+
+                    <div id="foodLayer"></div>
+
+                    <div id="aquariumItems"></div>
+
+                </div>
+
+                <div class="aquarium-controls">
+
+                    <button type="button" id="swimBtn">
+                        Pauziraj plivanje
+                    </button>
+
+                    <button type="button" id="bubblesBtn">
+                        Isključi mjehuriće
+                    </button>
+
+                    <button type="button" id="nightModeBtn">
+                        Noćni režim
+                    </button>
+
+                    <button type="button" id="zonesBtn">
+                        Prikaži zone
+                    </button>
+
+                    <button type="button" id="clearAquariumBtn">
+                        Očisti akvarijum
+                    </button>
+
+                </div>
+
+                <p class="aquarium-upute">
+                    Odaberite ribe i biljke, povucite ih mišem
+                    na željenu poziciju i uredite svoj 
+                    akvarijum, sadržaj se automatski čuva.
+                </p>
+
+                <div class="aquarium-export">
+
+                    <button type="button" id="savePngBtn">
+                        Snimi kao PNG
+                    </button>
+
+                    <button type="button" id="savePdfBtn">
+                        Snimi kao PDF
+                    </button>
+
+                    <button type="button" id="emailBtn">
+                        Pošalji mailom
+                    </button>
+
+                </div>
+
+            </div>
+        
+        </article>
+
+        <div id="aquariumModal" class="whiteboard-modal">
+
+            <div class="whiteboard-modal-content aquarium-modal-content">
+
+                <h3 id="aquariumModalTitle">
+                    Odaberite element
+                </h3>
+
+                <p id="aquariumModalDescription">
+                    Kliknite na željeni element.
+                </p>
+
+                <div id="aquariumOptions" class="aquarium-options">
+
+                </div>
+
+                <div class="aquarium-modal-buttons">
+
+                    <button type="button" id="cancelAquariumModal">
+                        Poništi
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <footer>&copy; Internacionalna poslovno-informaciona akademija Tuzla</footer>
+
+        <script src="js/akvarijum.js"></script>
+
+    </body>
+</html>

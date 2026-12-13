@@ -1405,3 +1405,653 @@ button:hover
     border-color: #285580;
     box-shadow: 0 0 0 2px rgba(40, 85, 128, 0.15);
 }
+
+.aquarium-content
+{
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.aquarium-content .aquarium-stats
+{
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.aquarium-content .aquarium-stat
+{
+    width: auto;
+    min-width: 0;
+    float: none;
+    margin: 0;
+    background-color: #edf3f9;
+    border: 1px solid #d6e0ea;
+    border-radius: 12px;
+    padding: 18px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.aquarium-stat span
+{
+    display: block;
+    font-size: 30px;
+    font-weight: bold;
+    color: #17365d;
+}
+
+.aquarium-stat p
+{
+    font-size: 14px;
+    color: #64748b;
+    margin: 8px 0 0;
+}
+
+.aquarium-toolbar,
+.aquarium-controls,
+.aquarium-export
+{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.aquarium-toolbar button,
+.aquarium-controls button,
+.aquarium-export button
+{
+    background-color: #17365d;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 18px;
+    cursor: pointer;
+    font-weight: bold;
+    width: auto;
+    transition: background-color 0.2s;
+}
+
+.aquarium-toolbar button:hover,
+.aquarium-controls button:hover,
+.aquarium-export button:hover
+{
+    background-color: #285580;
+}
+
+.aquarium-toolbar #feedFishBtn
+{
+    background-color: #387763;
+}
+
+.aquarium-toolbar #feedFishBtn:hover
+{
+    background-color: #28604e;
+}
+
+.aquarium-controls #clearAquariumBtn
+{
+    background-color: #64748b;
+}
+
+.aquarium-controls #clearAquariumBtn:hover
+{
+    background-color: #b91c1c;
+}
+
+.aquarium-controls button.active
+{
+    background-color: #387763;
+}
+
+.aquarium-content #aquarium
+{
+    position: relative;
+    display: block;
+    float: none;
+    width: 100%;
+    height: 550px;
+    margin: 25px 0;
+    padding: 0;
+    overflow: hidden;
+    border: 4px solid #17365d;
+    border-radius: 15px;
+    box-sizing: border-box;
+    isolation: isolate;
+
+    background-color: #126782;
+
+    background-image: url("../slike/pozadina1.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+#aquarium #sand
+{
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 10%;
+    z-index: 1;
+    pointer-events: none;
+
+    background-color: #8c9690;
+
+    background-image:
+
+        radial-gradient(
+            ellipse at 30% 40%,
+            rgba(45, 65, 70, 0.55) 0.6px,
+            transparent 1.2px
+        ),
+
+        radial-gradient(
+            ellipse at 70% 20%,
+            rgba(210, 220, 205, 0.65) 0.7px,
+            transparent 1.3px
+        ),
+
+        radial-gradient(
+            circle at 20% 80%,
+            rgba(90, 105, 100, 0.6) 0.5px,
+            transparent 1px
+        ),
+
+        radial-gradient(
+            circle at 80% 60%,
+            rgba(155, 160, 140, 0.6) 1px,
+            transparent 1.8px
+        ),
+
+        linear-gradient(
+            to bottom,
+            #9caeaa 0%,
+            #859c9c 25%,
+            #607f87 65%,
+            #3d5c6b 100%
+        );
+
+    background-size:
+        3px 4px,
+        5px 7px,
+        7px 11px,
+        13px 9px,
+        100% 100%;
+
+    background-position:
+       1px 2px,
+        3px 1px,
+        2px 5px,
+        7px 3px,
+        0 0;
+
+    clip-path: polygon(
+        0 12%,
+        8% 7%,
+        17% 10%,
+        26% 4%,
+        35% 8%,
+        45% 13%,
+        55% 9%,
+        65% 3%,
+        75% 7%,
+        85% 12%,
+        94% 6%,
+        100% 10%,
+        100% 100%,
+        0 100%
+    );
+
+    box-shadow:
+        inset 0 4px 8px rgba(180, 220, 230, 0.2),
+        inset 0 -12px 20px rgba(5, 35, 55, 0.35);
+}
+
+#aquarium #aquariumZones
+{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 90%;
+    display: none;
+    flex-direction: column;
+    z-index: 2;
+    pointer-events: none;
+}
+
+#aquarium #aquariumZones.visible
+{
+    display: flex;
+}
+
+#aquarium .aquarium-zone
+{
+    flex: 1;
+    padding: 12px;
+    box-sizing: border-box;
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+    text-shadow: 1px 1px 4px #000000;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.6);
+}
+
+#aquarium .surface-zone
+{
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+#aquarium .middle-zone
+{
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+#aquarium .bottom-zone
+{
+    background-color: rgba(0, 0, 0, 0.08);
+    border-bottom: none;
+}
+
+#aquarium #bubbleLayer,
+#aquarium #foodLayer,
+#aquarium #aquariumItems
+{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+#aquarium #bubbleLayer
+{
+    z-index: 3;
+}
+
+#aquarium #foodLayer
+{
+    z-index: 5;
+}
+
+#aquarium #aquariumItems
+{
+    z-index: 4;
+}
+
+#aquarium .aquarium-item
+{
+    position: absolute;
+    margin: 0;
+    padding: 0;
+    cursor: grab;
+    pointer-events: auto;
+    user-select: none;
+    touch-action: none;
+}
+
+#aquarium .aquarium-item:active
+{
+    cursor: grabbing;
+}
+
+#aquarium .aquarium-item img
+{
+    display: block;
+    float: none;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    margin: 0;
+    padding: 0;
+    border: none;
+    pointer-events: none;
+    user-select: none;
+}
+
+#aquarium .fish-item
+{
+    width: 110px;
+    height: 75px;
+    z-index: 3;
+}
+
+#aquarium .plant-item
+{
+    width: 110px;
+    height: 150px;
+    z-index: 2;
+}
+
+#aquarium .aquarium-item.selected
+{
+    outline: 2px dashed rgba(255, 255, 255, 0.9);
+    border-radius: 8px;
+}
+
+#aquarium .aquarium-delete
+{
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    display: none;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    margin: 0;
+    border: none;
+    border-radius: 50%;
+    background-color: #b91c1c;
+    color: white;
+    font-size: 16px;
+    line-height: 24px;
+    text-align: center;
+    cursor: pointer;
+    z-index: 10;
+}
+
+#aquarium .aquarium-item:hover .aquarium-delete,
+#aquarium .aquarium-item.selected .aquarium-delete,
+#aquarium .aquarium-item:focus-within .aquarium-delete
+{
+    display: block;
+}
+
+#aquarium .aquarium-delete:hover
+{
+    background-color: #991b1b;
+}
+
+#aquarium .bubble
+{
+    position: absolute;
+    bottom: 10%;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.12);
+    box-shadow: inset 1px 1px 3px rgba(255, 255, 255, 0.4);
+    pointer-events: none;
+    animation: bubbleRise 7s linear infinite;
+}
+
+@keyframes bubbleRise
+{
+    0%
+    {
+        transform: translateY(0);
+        opacity: 0;
+    }
+
+    15%
+    {
+        opacity: 0.8;
+    }
+
+    80%
+    {
+        opacity: 0.6;
+    }
+
+    100%
+    {
+        transform: translateY(-550px);
+        opacity: 0;
+    }
+}
+
+#aquarium .fish-food
+{
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+    pointer-events: none;
+    animation: foodSink 8s linear forwards;
+}
+
+@keyframes foodSink
+{
+    0%
+    {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    80%
+    {
+        opacity: 1;
+    }
+
+    100%
+    {
+        transform: translateY(var(--sink-distance, 350px));
+        opacity: 0;
+    }
+}
+
+#aquarium.night-mode::after
+{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 15, 50, 0.55);
+    pointer-events: none;
+    z-index: 6;
+    border-radius: 10px;
+}
+
+.aquarium-upute
+{
+    text-align: center;
+    color: #64748b;
+    font-size: 14px;
+    font-style: italic;
+    margin: 20px 0;
+}
+
+@media screen and (max-width: 768px)
+{
+    .aquarium-content #aquarium
+    {
+        height: 400px;
+    }
+
+    .aquarium-content .aquarium-stats
+    {
+        gap: 8px;
+    }
+
+    .aquarium-content .aquarium-stat
+    {
+        padding: 10px;
+    }
+
+    .aquarium-stat span
+    {
+        font-size: 24px;
+    }
+
+    .aquarium-stat p
+    {
+        font-size: 12px;
+    }
+
+    #aquarium .fish-item
+    {
+        width: 80px;
+        height: 55px;
+    }
+
+    #aquarium .plant-item
+    {
+        width: 80px;
+        height: 110px;
+    }
+
+    .aquarium-toolbar,
+    .aquarium-controls,
+    .aquarium-export
+    {
+        gap: 8px;
+    }
+}
+
+#aquariumModal .aquarium-modal-content
+{
+    width: 90%;
+    max-width: 750px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 25px;
+    box-sizing: border-box;
+    border-radius: 15px;
+}
+
+#aquariumModalTitle
+{
+    color: #17365d;
+    font-size: 23px;
+    text-align: center;
+    margin: 0 0 12px;
+}
+
+#aquariumModalDescription
+{
+    color: #64748b;
+    font-size: 14px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+#aquariumModal .aquarium-options
+{
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    width: 100%;
+    margin: 20px 0;
+}
+
+#aquariumModal .aquarium-option
+{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 15px;
+
+    background-color: #f1f5f9;
+    border: 2px solid #d6e0ea;
+    border-radius: 12px;
+
+    color: #17365d;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: transform 0.2s,
+                background-color 0.2s,
+                border-color 0.2s;
+}
+
+#aquariumModal .aquarium-option:hover
+{
+    background-color: #e0edf7;
+    border-color: #285580;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+#aquariumModal .aquarium-option img
+{
+    display: block;
+    float: none;
+    width: 100%;
+    height: 100px;
+    object-fit: contain;
+    margin: 0 0 10px;
+    padding: 0;
+    border: none;
+}
+
+#aquariumModal .aquarium-option-name
+{
+    display: block;
+    color: #17365d;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+}
+
+#aquariumModal .aquarium-option-zone
+{
+    display: block;
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 6px;
+    font-weight: normal;
+}
+
+#aquariumModal .background-option img
+{
+    height: 120px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+#aquariumModal .aquarium-modal-buttons
+{
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+#cancelAquariumModal
+{
+    background-color: #64748b;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 25px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#cancelAquariumModal:hover
+{
+    background-color: #475569;
+}
+
+@media screen and (max-width: 600px)
+{
+    #aquariumModal .aquarium-options
+    {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    #aquariumModal .aquarium-option
+    {
+        padding: 10px;
+    }
+
+    #aquariumModal .aquarium-option img
+    {
+        height: 75px;
+    }
+
+    #aquariumModal .aquarium-option-name
+    {
+        font-size: 12px;
+    }
+}
