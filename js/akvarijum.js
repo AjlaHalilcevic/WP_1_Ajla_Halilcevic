@@ -174,6 +174,10 @@ let nightModeEnabled = false;
 let foodParticles = [];
 let nextFoodId = 1;
 
+const AQUARIUM_STORAGE_KEY = "wp1_aquarium_data";
+let currentBackground = "slike/pozadina1.png";
+let isRestoringAquarium = false;
+
 function openAquariumModal(title, description, items, type)
 {
     aquariumModalTitle.textContent = title;
@@ -219,8 +223,11 @@ function openAquariumModal(title, description, items, type)
             }
             else if (type === "background")
             {
+                currentBackground = item.image;
                 aquarium.style.backgroundImage =
-                    `url("${item.image}")`;
+                    `url("${currentBackground}")`;
+                
+                saveAquarium();
             }
             else if (type === "food")
             {
@@ -318,7 +325,7 @@ function addAquariumItem(item, type)
     updateAquariumCounters();
 }
 
-function createAquariumElement(item)
+function createAquariumElement(item, restorePosition = false)
 {
     const element = document.createElement("div");
     element.className = "aquarium-item";
@@ -352,11 +359,28 @@ function createAquariumElement(item)
 
     element.appendChild(deleteBtn);
     aquariumItems.appendChild(element);
-    setInitialPosition(element, item);
+
+    if (restorePosition)
+    {
+        const maxX = Math.max(0, aquariumItems.clientWidth - element.offsetWidth);
+        const maxY = Math.max(0, aquariumItems.clientHeight - element.offsetHeight);
+
+        item.x = Math.max(0, Math.min(item.x, maxX));
+        item.y = Math.max(0, Math.min(item.y, maxY));
+
+        element.style.left = item.x + "px";
+        element.style.top = item.y + "px";
+    }
+    else
+    {
+        setInitialPosition(element, item);
+    }
+    if (item.type === "fish")
+    {
+        image.style.transform =
+        `scaleX(${item.direction * item.facing})`;
+    }
     makeAquariumDraggable(element, item);
-    element.addEventListener("click", () => {
-        selectAquariumItem(element);
-    });
 }
 
 function setInitialPosition(element, item)
@@ -428,6 +452,7 @@ function updateAquariumCounters()
     fishCount.textContent = totalFish;
     plantCount.textContent = totalPlants;
     feedingCount.textContent = feedingTotal;
+    saveAquarium();
 }
 
 function selectAquariumItem(element)
@@ -507,8 +532,15 @@ function makeAquariumDraggable(element, item)
 
     function stopDragging()
     {
+        if (!isDragging)
+        {
+            return;
+        }
+
         isDragging = false;
         item.dragging = false;
+
+        saveAquarium();
     }
 
     element.addEventListener(
@@ -1018,3 +1050,161 @@ function eatFood(id)
         foodParticles.splice(index, 1);
     }
 }
+
+function saveAquarium()
+{
+    if (isRestoringAquarium)
+    {
+        return;
+    }
+
+    const savedAquarium = {
+
+        version: 1,
+        items: aquariumData.map(item => ({
+            ...item,
+            dragging: false
+        })),
+
+        nextItemId: nextItemId,
+        feedingTotal: feedingTotal,
+        background: currentBackground,
+        settings: {
+            swimmingEnabled: swimmingEnabled,
+            bubblesEnabled: bubblesEnabled,
+            zonesVisible: zonesVisible,
+            nightModeEnabled: nightModeEnabled
+        }
+    };
+    try
+    {
+        localStorage.setItem(
+            AQUARIUM_STORAGE_KEY,
+            JSON.stringify(savedAquarium)
+        );
+    }
+    catch (error)
+    {
+        console.error(
+            "Greska pri cuvanju akvarijuma:",
+            error
+        );
+    }
+}
+
+function loadAquarium()
+{
+    try
+    {
+        const savedData = localStorage.getItem(AQUARIUM_STORAGE_KEY);
+
+        if (!savedData)
+        {
+         return;
+        }
+
+        const savedAquarium = JSON.parse(savedData);
+
+        if (!saveAquarium || !Array.isArray(savedAquarium.items))
+        {
+            return;
+        }
+
+        isRestoringAquarium = true;
+        aquariumItems.innerHTML = "";
+        selectedItem = null;
+        aquariumData = savedAquarium.items.map(
+            item => ({
+                ...item,
+                dragging: false
+            })
+        );
+
+        nextItemId = savedAquarium.nextItemId || 1;
+        feedingTotal = savedAquarium.feedingTotal || 0;
+        currentBackground =
+            savedAquarium.background ||
+            "slike/pozadina1.png";
+
+        aquarium.style.backgroundImage =
+            `url("${currentBackground}")`;
+
+        const settings = savedAquarium.settings || {};
+
+        swimmingEnabled =
+            settings.swimmingEnabled ?? true;
+        bubblesEnabled =
+            settings.bubblesEnabled ?? true;
+        zonesVisible =
+            settings.zonesVisible ?? false;
+        nightModeEnabled =
+            settings.nightModeEnabled ?? false;
+        aquariumData.forEach(item => {
+
+        createAquariumElement(item, true);
+        });
+
+        applyAquariumSettings();
+        updateAquariumCounters();
+    }
+    catch (error)
+    {
+        console.error(
+            "Greska pri ucitavanju akvarijuma:",
+            error
+        );
+    }
+    finally
+    {
+        isRestoringAquarium = false;
+    }
+}
+
+function applyAquariumSettings()
+{
+    swimBtn.textContent = swimmingEnabled
+        ? "Pauziraj plivanje"
+        : "Pokreni plivanje";
+
+    bubbleLayer.style.display = bubblesEnabled
+        ? "block"
+        : "none";
+
+    bubblesBtn.textContent = bubblesEnabled
+        ? "Isključi mjehuriće"
+        : "Uključi mjehuriće";
+
+    aquariumZones.classList.toggle(
+        "visible",
+        zonesVisible
+    );
+
+    zonesBtn.textContent = zonesVisible
+        ? "Sakrij zone"
+        : "Prikaži zone";
+
+    aquarium.classList.toggle(
+        "night-mode",
+        nightModeEnabled
+    );
+
+    nightModeBtn.textContent = nightModeEnabled
+        ? "Dnevni režim"
+        : "Noćni režim";
+}
+
+swimBtn.addEventListener("click", saveAquarium);
+bubblesBtn.addEventListener("click", saveAquarium);
+zonesBtn.addEventListener("click", saveAquarium);
+nightModeBtn.addEventListener("click", saveAquarium);
+
+loadAquarium();
+setInterval(saveAquarium, 5000);
+window.addEventListener("pagehide", saveAquarium);
+document.addEventListener("visibilitychange", () => {
+
+    if (document.visibilityState === "hidden")
+    {
+        saveAquarium();
+    }
+});
