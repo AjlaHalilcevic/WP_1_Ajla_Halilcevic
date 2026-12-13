@@ -1833,31 +1833,18 @@ button:hover
 #aquarium .fish-food
 {
     position: absolute;
-    width: 30px;
-    height: 30px;
+    display: absolute;
+    float: none;
+    margin: 0;
+    padding: 0;
+    border: none;
     object-fit: contain;
     pointer-events: none;
-    animation: foodSink 8s linear forwards;
-}
-
-@keyframes foodSink
-{
-    0%
-    {
-        transform: translateY(0);
-        opacity: 1;
-    }
-
-    80%
-    {
-        opacity: 1;
-    }
-
-    100%
-    {
-        transform: translateY(var(--sink-distance, 350px));
-        opacity: 0;
-    }
+    user-select: none;
+    opacity: 0.95;
+    animation: none;
+    transition: none;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
 }
 
 #aquarium.night-mode::after

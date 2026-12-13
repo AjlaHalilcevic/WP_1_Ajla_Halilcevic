@@ -111,23 +111,32 @@ const plantType = [
     }
 ];
 
-const foodType = [
+const foodTypes = [
     {
         id: 1,
         name: "Hrana 1",
-        image: "slike/hrana1.png"
+        image: "slike/hrana1.png",
+        amount: 8,
+        sinkSpeed: 22,
+        size: 22
     },
 
     {
         id: 2,
         name: "Hrana 2",
-        image: "slike/hrana2.png"
+        image: "slike/hrana2.png",
+        amount: 12,
+        sinkSpeed: 30,
+        size: 18
     },
 
     {
         id: 3,
         name: "Hrana 3",
-        image: "slike/hrana3.png"
+        image: "slike/hrana3.png",
+        amount: 6,
+        sinkSpeed: 40,
+        size: 26
     }
 ];
 
@@ -161,6 +170,9 @@ let bubblesEnabled = true;
 let zonesVisible = false;
 let lastAnimationTime = 0;
 let nightModeEnabled = false;
+
+let foodParticles = [];
+let nextFoodId = 1;
 
 function openAquariumModal(title, description, items, type)
 {
@@ -212,7 +224,7 @@ function openAquariumModal(title, description, items, type)
             }
             else if (type === "food")
             {
-                console.log("Odabrana hrana:", item.name);
+                feedAquariumFish(item);
             }
 
             closeAquariumModal();
@@ -270,7 +282,7 @@ feedFishBtn.addEventListener("click", () => {
     openAquariumModal(
         "Odaberite hranu za ribe",
         "Odaberite hranu kojom želite nahraniti ribe.",
-        foodType,
+        foodTypes,
         "food"
     );
 });
@@ -589,6 +601,8 @@ function animateFish(timestamp)
 
     lastAnimationTime = timestamp;
 
+    animateFood(deltaTime);
+
     if (swimmingEnabled)
     {
         aquariumData.forEach(item => {
@@ -608,6 +622,20 @@ function animateFish(timestamp)
             }
 
             const image = element.querySelector("img");
+
+            const nearestFood = findNearestFood(item, element);
+
+            if (nearestFood)
+            {
+                moveFishToFood(
+                    item,
+                    element,
+                    nearestFood,
+                    deltaTime
+                );
+
+                return;
+            }
 
             const maxX = Math.max(0, aquarium.clientWidth - element.offsetWidth);
 
@@ -786,11 +814,13 @@ document.addEventListener("keydown", (e) => {
 function clearAquarium()
 {
     aquariumData = [];
+    foodParticles = [];
     aquariumItems.innerHTML = "";
     foodLayer.innerHTML = "";
     feedingTotal = 0;
     selectedItem = null;
     nextItemId = 1;
+    nextFoodId = 1;
     updateAquariumCounters();
 }
 
@@ -799,3 +829,192 @@ confirmClearAquarium.addEventListener("click", () => {
     clearAquarium();
     closeAquariumModal();
 });
+
+function feedAquariumFish(food)
+{
+    const hasFish = aquariumData.some(
+        item => item.type === "fish"
+    );
+
+    if (!hasFish)
+    {
+        alert(
+            "Prvo dodajte barem jednu ribu u akvarijum."
+        );
+
+        return;
+    }
+
+    if (foodParticles.length + food.amount > 60)
+    {
+        alert(
+            "U akvarijumu već ima dovoljno hrane."
+        );
+
+        return;
+    }
+
+    feedingTotal++;
+
+    updateAquariumCounters();
+
+    for (let i = 0; i < food.amount; i++)
+    {
+        createFoodParticle(food);
+    }
+}
+
+function createFoodParticle(food)
+{
+    const element = document.createElement("img");
+    element.className = "fish-food";
+    element.src = food.image;
+    element.alt = food.name;
+    element.draggable = false;
+
+    const size = food.size * (0.8 + Math.random() * 0.4);
+
+    const maxX = Math.max(0, aquarium.clientWidth - size);
+
+    const particle = {
+        id: nextFoodId++,
+        element: element,
+        x: maxX * (0.15 + Math.random() * 0.70),
+        y: -size - Math.random() * 60,
+        size: size,
+        speed: food.sinkSpeed * (0.8 + Math.random() * 0.4),
+        age: 0
+    };
+
+    element.style.width = size + "px";
+    element.style.height = size + "px";
+    element.style.left = particle.x + "px";
+    element.style.top = particle.y + "px";
+
+    foodLayer.appendChild(element);
+    foodParticles.push(particle);
+}
+
+function animateFood(deltaTime)
+{
+    for (let i = foodParticles.length - 1; i >= 0; i--)
+    {
+        const food = foodParticles[i];
+        food.age += deltaTime;
+
+        const bottom = Math.max(0, aquarium.clientHeight * 0.90 - food.size);
+        food.y = Math.min(
+            bottom,
+            food.y + food.speed * deltaTime
+        );
+        food.element.style.top = food.y + "px";
+
+        if (food.age >= 30)
+        {
+            food.element.remove();
+            foodParticles.splice(i, 1);
+        }
+    }
+}
+
+function findNearestFood(item, element)
+{
+    let nearestFood = null;
+    let shortestDistance = Infinity;
+
+    const fishX = item.x + element.offsetWidth / 2;
+    const fishY = item.y + element.offsetHeight / 2;
+
+    foodParticles.forEach(food => {
+
+        if (food.y < 0)
+        {
+            return;
+        }
+
+        const foodX = food.x + food.size / 2;
+        const foodY = food.y + food.size / 2;
+
+        const distance = Math.hypot(
+            foodX - fishX,
+            foodY - fishY
+        );
+
+        if (distance < shortestDistance)
+        {
+            shortestDistance = distance;
+            nearestFood = food;
+        }
+    });
+
+    return nearestFood;
+}
+function moveFishToFood(item, element, food, deltaTime)
+{
+    const fishX = item.x + element.offsetWidth / 2;
+    const fishY = item.y + element.offsetHeight / 2;
+
+    const foodX = food.x + food.size / 2;
+    const foodY = food.y + food.size / 2;
+
+    const dx = foodX - fishX;
+    const dy = foodY - fishY;
+
+    const distance = Math.hypot(dx, dy);
+
+    if (distance < 18)
+    {
+        eatFood(food.id);
+        return;
+    }
+
+    const feedingSpeed = item.speed * 1.8;
+
+    const step = Math.min(
+        feedingSpeed * deltaTime,
+        distance
+    );
+
+    item.x += (dx / distance) * step;
+    item.y += (dy / distance) * step;
+
+    const maxX = Math.max(
+        0,
+        aquarium.clientWidth - element.offsetWidth
+    );
+
+    const maxY = Math.max(
+        0,
+        aquarium.clientHeight * 0.96 -
+        element.offsetHeight
+    );
+
+    item.x = Math.max(0, Math.min(item.x, maxX));
+    item.y = Math.max(0, Math.min(item.y, maxY));
+
+    if (Math.abs(dx) > 2)
+    {
+        item.direction = dx > 0 ? 1 : -1;
+    }
+
+    element.style.left = item.x + "px";
+    element.style.top = item.y + "px";
+
+    const image = element.querySelector("img");
+
+    image.style.transform =
+        `scaleX(${item.direction * item.facing})`;
+}
+
+function eatFood(id)
+{
+    const index = foodParticles.findIndex(
+        food => food.id === id
+    );
+
+    if (index !== -1)
+    {
+        foodParticles[index].element.remove();
+        foodParticles.splice(index, 1);
+    }
+}
