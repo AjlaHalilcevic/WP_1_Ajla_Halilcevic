@@ -12,6 +12,9 @@ const addFishBtn = document.getElementById("addFishBtn");
 const addPlantBtn = document.getElementById("addPlantBtn");
 const feedFishBtn = document.getElementById("feedFishBtn");
 const backgroundBtn = document.getElementById("backgroundBtn");
+const savePngBtn = document.getElementById("savePngBtn");
+const savePdfBtn = document.getElementById("savePdfBtn");
+const emailBtn = document.getElementById("emailBtn");
 
 const swimBtn = document.getElementById("swimBtn");
 const bubblesBtn = document.getElementById("bubblesBtn");
@@ -170,6 +173,7 @@ let bubblesEnabled = true;
 let zonesVisible = false;
 let lastAnimationTime = 0;
 let nightModeEnabled = false;
+let isExportingAquarium = false;
 
 let foodParticles = [];
 let nextFoodId = 1;
@@ -633,7 +637,10 @@ function animateFish(timestamp)
 
     lastAnimationTime = timestamp;
 
-    animateFood(deltaTime);
+    if (!isExportingAquarium)
+    {
+        animateFood(deltaTime);
+    }
 
     if (swimmingEnabled)
     {
@@ -1207,4 +1214,304 @@ document.addEventListener("visibilitychange", () => {
     {
         saveAquarium();
     }
+});
+
+async function captureAquarium()
+{
+    if (isExportingAquarium)
+    {
+        throw new Error("Izvoz je već pokrenut.");
+    }
+
+    isExportingAquarium = true;
+
+    const previousSwimmingState = swimmingEnabled;
+    swimmingEnabled = false;
+    aquarium.classList.add("export-mode");
+    savePngBtn.disabled = true;
+    savePdfBtn.disabled = true;
+    emailBtn.disabled = true;
+
+    try
+    {
+        await new Promise(resolve => {
+            requestAnimationFrame(resolve);
+        });
+
+        const canvas = await html2canvas(aquarium, {
+            scale:2,
+            useCORS: true,
+            backgroundColor: null,
+            logging: false
+        });
+
+        return canvas;
+    }
+    finally
+    {
+        aquarium.classList.remove("export-mode");
+        swimmingEnabled = previousSwimmingState;
+        isExportingAquarium = false;
+        savePngBtn.disabled = false;
+        savePdfBtn.disabled = false;
+        emailBtn.disabled = false;
+    }
+}
+
+async function exportAquariumPNG() 
+{
+    try
+    {
+        const canvas = await captureAquarium();
+
+        const link = document.createElement("a");
+        link.download = "Moj_Akvarijum.png";
+        link.href = canvas.toDataURL("image/png");
+        document.body.appendChild(link);
+
+        link.click();
+        link.remove();
+    }
+    catch (error)
+    {
+        console.error("Greška pri PNG izvozu:", error);
+        alert("Snimanje akvarijuma nije uspjelo.");
+    }
+}
+
+savePngBtn.addEventListener("click", exportAquariumPNG);
+
+async function exportAquariumPDF() 
+{
+    try
+    {
+        const canvas = await captureAquarium();
+        const imageData = canvas.toDataURL("image/png");
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({
+            orientation: "landscape",
+            unit: "mm",
+            format: "a4"
+        });
+
+        const pageWidth = pdf.internal.pageSize.getWidth();
+        const pageHeight = pdf.internal.pageSize.getHeight();
+        const margin = 15;
+
+        pdf.setFont("helvetica", "bold");
+        pdf.setFontSize(24);
+        pdf.setTextColor(23, 54, 93);
+        pdf.text(
+            "Moj interaktivni akvarijum", 
+            pageWidth / 2,
+            17,
+            { align: "center" }
+        );
+
+        pdf.setFont("helvetica", "normal");
+        pdf.setFontSize(11);
+        pdf.setTextColor(100, 116, 139);
+        pdf.text(
+            "Student Fun Zone - Web programiranje",
+            pageWidth / 2,
+            24,
+            { align: "center" }
+        );
+
+        const date = new Date().toLocaleDateString("bs-BA");
+        pdf.setFontSize(10);
+        pdf.text(
+            "Datum kreiranja: " + date,
+            pageWidth / 2,
+            30,
+            { align: "center" }
+        );
+
+        const totalFish = aquariumData.filter(
+            item => item.type === "fish"
+        ).length;
+
+        const totalPlants = aquariumData.filter(
+            item => item.type === "plant"
+        ).length;
+
+        pdf.setFillColor(235, 242, 249);
+
+        pdf.roundedRect(
+            margin,
+            36,
+            pageWidth - margin * 2,
+            15,
+            3,
+            3,
+            "F"
+        );
+
+        pdf.setFont("helvetica", "bold");
+        pdf.setFontSize(11);
+        pdf.setTextColor(23, 54, 93);
+        pdf.text(
+            "Broj riba: " + totalFish,
+            pageWidth / 6,
+            45,
+            { align: "center" }
+        );
+
+        pdf.text(
+            "Broj biljaka: " + totalPlants,
+            pageWidth / 2,
+            45,
+            { align: "center" }
+        );
+
+        pdf.text(
+            "Broj hranjenja: " + feedingTotal,
+            pageWidth * 5 / 6,
+            45,
+            { align: "center" }
+        );
+
+        const availableWidth = pageWidth - margin * 2;
+        const availableHeight = pageHeight - 75;
+        const ratio = Math.min(
+            availableWidth / canvas.width,
+            availableHeight / canvas.height
+        );
+
+        const imageWidth = canvas.width * ratio;
+        const imageHeight = canvas.height * ratio;
+        const imageX = (pageWidth - imageWidth) / 2;
+        const imageY = 57;
+
+        pdf.addImage(
+            imageData,
+            "PNG",
+            imageX,
+            imageY,
+            imageWidth,
+            imageHeight
+        );
+
+        pdf.setFont("helvetica", "normal");
+        pdf.setFontSize(9);
+        pdf.setTextColor(100, 116, 139);
+        pdf.text(
+            "IPI Akademija Tuzla | Web programiranje | Projekat 1",
+            pageWidth / 2,
+            pageHeight - 8,
+            { align: "center" }
+        );
+
+        pdf.save("Moj_Akvarijum.pdf");
+    }
+    catch (error)
+    {
+        console.error("Greška pri PDF izvozu:", error);
+        alert("Kreiranje PDF dokumenta nije uspjelo.");
+    }   
+}
+
+savePdfBtn.addEventListener("click", exportAquariumPDF);
+
+const aquariumEmailModal = document.getElementById("aquariumEmailModal");
+const aquariumEmailForm = document.getElementById("aquariumEmailForm");
+const aquariumEmailAddress = document.getElementById("aquariumEmailAddress");
+const aquariumEmailSubject = document.getElementById("aquariumEmailSubject");
+const aquariumEmailMessage = document.getElementById("aquariumEmailMessage");
+const downloadAquariumEmailPdf = document.getElementById("downloadAquariumEmailPdf");
+const cancelAquariumEmail = document.getElementById("cancelAquariumEmail");
+
+emailBtn.addEventListener("click", () => {
+
+    aquariumEmailModal.style.display = "flex";
+
+    aquariumEmailAddress.focus();
+});
+
+function closeAquariumEmailModal()
+{
+    aquariumEmailModal.style.display = "none";
+}
+
+cancelAquariumEmail.addEventListener(
+    "click",
+    closeAquariumEmailModal
+);
+
+aquariumEmailModal.addEventListener("click", (e) => {
+
+    if (e.target === aquariumEmailModal)
+    {
+        closeAquariumEmailModal();
+    }
+});
+
+document.addEventListener("keydown", (e) => {
+
+    if (e.key === "Escape")
+    {
+        closeAquariumEmailModal();
+    }
+});
+
+downloadAquariumEmailPdf.addEventListener(
+    "click",
+    async () => {
+
+        downloadAquariumEmailPdf.disabled = true;
+
+        try
+        {
+            await exportAquariumPDF();
+        }
+        finally
+        {
+            downloadAquariumEmailPdf.disabled = false;
+        }
+    }
+);
+
+aquariumEmailForm.addEventListener("submit", (e) => {
+
+    e.preventDefault();
+
+    const recipient =
+        aquariumEmailAddress.value.trim();
+
+    const subject =
+        aquariumEmailSubject.value.trim();
+
+    const message =
+        aquariumEmailMessage.value.trim();
+
+    if (!aquariumEmailForm.checkValidity())
+    {
+        aquariumEmailForm.reportValidity();
+        return;
+    }
+
+    const totalFish = aquariumData.filter(
+        item => item.type === "fish"
+    ).length;
+
+    const totalPlants = aquariumData.filter(
+        item => item.type === "plant"
+    ).length;
+
+    const emailBody =
+        message +
+        "\n\nStatistika akvarijuma:" +
+        "\nBroj riba: " + totalFish +
+        "\nBroj biljaka: " + totalPlants +
+        "\nBroj hranjenja: " + feedingTotal +
+        "\n\nKreirano u okviru projekta iz Web programiranja.";
+
+    const mailtoLink =
+        "mailto:" + encodeURIComponent(recipient) +
+        "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(emailBody);
+
+    window.location.href = mailtoLink;
+
+    closeAquariumEmailModal();
 });
