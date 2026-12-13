@@ -30,56 +30,64 @@ const fishTypes = [
         id: 1,
         name: "Rogati idol",
         image: "slike/riba1_rogati_idol.png",
-        zone: "middle"
+        zone: "middle",
+        facing: -1
     },
 
     {
         id: 2,
         name: "Riba klaun",
         image: "slike/riba2_klaun.png",
-        zone: "middle"
+        zone: "middle",
+        facing: 1
     },
 
     {
         id: 3,
         name: "Plavi hirurg",
         image: "slike/riba3_plavi_hirurg.png",
-        zone: "middle"
+        zone: "middle",
+        facing: 1
     },
 
     {
         id: 4,
         name: "Zlatna ribica",
         image: "slike/riba4_zlatna_ribica.png",
-        zone: "surface"
+        zone: "surface",
+        facing: 1
     },
 
     {
         id: 5,
         name: "Kraljevska anđeoska riba",
         image: "slike/riba5_kraljevska_andjeoska_riba.png",
-        zone: "bottom"
+        zone: "bottom",
+        facing: -1
     },
 
     {
         id: 6,
         name: "Patuljasta anđeoska riba",
         image: "slike/riba6_patuljasta_andjeoska_riba.png",
-        zone: "bottom"
+        zone: "bottom",
+        facing: 1
     },
 
     {
         id: 8,
         name: "Jedrasta moli",
         image: "slike/riba8_jedrasta_moli.png",
-        zone: "surface"
+        zone: "surface",
+        facing: 1
     },
 
     {
         id: 9,
         name: "Neonka",
         image: "slike/riba9_neonka.png",
-        zone: "middle"
+        zone: "middle",
+        facing: -1
     }
 ];
 
@@ -147,6 +155,12 @@ let aquariumData = [];
 let nextItemId = 1;
 let feedingTotal = 0;
 let selectedItem = null;
+
+let swimmingEnabled = true;
+let bubblesEnabled = true;
+let zonesVisible = false;
+let lastAnimationTime = 0;
+let nightModeEnabled = false;
 
 function openAquariumModal(title, description, items, type)
 {
@@ -279,8 +293,12 @@ function addAquariumItem(item, type)
         name: item.name,
         image: item.image,
         zone: item.zone || "bottom",
+        facing: item.facing || 1,
         x: 0,
-        y: 0
+        y: 0,
+        speed: 20 + Math.random() * 35,
+        direction: Math.random() < 0.5 ? -1 : 1,
+        dragging: false
     };
 
     aquariumData.push(newItem);
@@ -442,6 +460,8 @@ function makeAquariumDraggable(element, item)
 
         e.preventDefault();
         isDragging = true;
+        item.dragging = true;
+
         selectAquariumItem(element);
 
         const rect = element.getBoundingClientRect();
@@ -476,6 +496,7 @@ function makeAquariumDraggable(element, item)
     function stopDragging()
     {
         isDragging = false;
+        item.dragging = false;
     }
 
     element.addEventListener(
@@ -516,3 +537,265 @@ function deleteAquariumItem(id)
 
     updateAquariumCounters();
 }
+
+function getFishZoneBounds(item, element)
+{
+    const height = aquarium.clientHeight;
+    const waterHeight = height * 0.90;
+    const zoneHeight = waterHeight / 3;
+    const fishHeight = element.offsetHeight;
+    let minY = 0;
+    let maxY = 0;
+
+    switch (item.zone)
+    {
+        case "surface":
+            minY = 0;
+            maxY = zoneHeight - fishHeight;
+            break;
+
+        case "middle":
+            minY = zoneHeight;
+            maxY = zoneHeight * 2 - fishHeight;
+            break;
+
+        case "bottom":
+            minY = zoneHeight * 2;
+            maxY = waterHeight - fishHeight;
+            break;
+    }
+
+    const limitY = Math.max(0, waterHeight - fishHeight);
+    minY = Math.min(minY, limitY);
+    maxY = Math.min(limitY, Math.max(minY, maxY));
+
+    return {
+        minY: minY,
+        maxY: maxY
+    };
+}
+
+function animateFish(timestamp)
+{
+    if (lastAnimationTime === 0)
+    {
+        lastAnimationTime = timestamp;
+    }
+
+    const deltaTime = Math.min(
+        (timestamp - lastAnimationTime) / 1000, 
+        0.05
+    );
+
+    lastAnimationTime = timestamp;
+
+    if (swimmingEnabled)
+    {
+        aquariumData.forEach(item => {
+
+            if (item.type !== "fish" || item.dragging)
+            {
+                return;
+            }
+
+            const element = aquariumItems.querySelector(
+                `[data-id="${item.id}"]`
+            );
+
+            if (!element)
+            {
+                return;
+            }
+
+            const image = element.querySelector("img");
+
+            const maxX = Math.max(0, aquarium.clientWidth - element.offsetWidth);
+
+            let newX = item.x +
+                item.speed * item.direction * deltaTime;
+
+            if (newX <= 0)
+            {
+                newX = 0;
+                item.direction = 1;
+            }
+            else if (newX >= maxX)
+            {
+                newX = maxX;
+                item.direction = -1;
+            }
+
+            item.x = newX;
+
+            const bounds = getFishZoneBounds(
+                item,
+                element
+            );
+
+            if (item.y < bounds.minY)
+            {
+                item.y = Math.min(
+                    bounds.minY,
+                    item.y + 40 * deltaTime
+                );
+            }
+            else if (item.y > bounds.maxY)
+            {
+                item.y = Math.max(
+                    bounds.maxY,
+                    item.y - 30 * deltaTime
+                );
+            }
+
+            element.style.left = item.x + "px";
+            element.style.top = item.y + "px"
+
+            image.style.transform =
+                `scaleX(${item.direction * item.facing})`;
+        });
+    }
+
+    requestAnimationFrame(animateFish);
+}
+
+requestAnimationFrame(animateFish);
+
+swimBtn.addEventListener("click", () => {
+    swimmingEnabled = !swimmingEnabled;
+
+    if (swimmingEnabled)
+    {
+        swimBtn.textContent = "Pauziraj plivanje";
+    }
+    else
+    {
+        swimBtn.textContent = "Pokreni plivanje";
+    }
+});
+
+zonesBtn.addEventListener("click", () => {
+
+    zonesVisible = !zonesVisible;
+    aquariumZones.classList.toggle(
+        "visible",
+        zonesVisible
+    );
+
+    if (zonesVisible)
+    {
+        zonesBtn.textContent = "Sakrij zone";
+    }
+    else
+    {
+        zonesBtn.textContent = "Prikaži zone";
+    }
+});
+
+function createBubbles()
+{
+    bubbleLayer.innerHTML = "";
+
+    for (let i = 0; i < 25; i++)
+    {
+        const bubble = document.createElement("div");
+        bubble.className = "bubble";
+
+        const size = 5 + Math.random() * 15;
+        bubble.style.width = size + "px";
+        bubble.style.height = size + "px";
+        bubble.style.left = (3 + Math.random() * 94) + "%";
+        bubble.style.animationDuration = (5 + Math.random() * 7) + "s";
+        bubble.style.animationDelay = (-Math.random() * 10) + "s";
+        bubble.style.setProperty(
+            "--bubble-rise",
+            -(aquarium.clientHeight * 0.95) + "px"
+        );
+
+        bubbleLayer.appendChild(bubble);
+    }
+}
+
+createBubbles();
+
+bubblesBtn.addEventListener("click", () => {
+    
+    bubblesEnabled = !bubblesEnabled;
+
+    if (bubblesEnabled)
+    {
+        bubbleLayer.style.display = "block";
+        bubblesBtn.textContent = "Isključi mjehuriće";
+    }
+    else
+    {
+        bubbleLayer.style.display = "none";
+        bubblesBtn.textContent = "Uključi mjehuriće";
+    }
+});
+
+window.addEventListener("resize", createBubbles);
+
+nightModeBtn.addEventListener("click", () => {
+    
+    nightModeEnabled = !nightModeEnabled;
+    aquarium.classList.toggle(
+        "night-mode",
+        nightModeEnabled
+    );
+
+    if (nightModeEnabled)
+    {
+        nightModeBtn.textContent = "Dnevni režim";
+    }
+    else
+    {
+        nightModeBtn.textContent = "Noćni režim";
+    }
+});
+
+const clearAquariumModal = document.getElementById("clearAquariumModal");
+const confirmClearAquarium = document.getElementById("confirmClearAquarium");
+const cancelClearAquarium = document.getElementById("cancelClearAquarium");
+
+clearAquariumBtn.addEventListener("click", () => {
+    clearAquariumModal.style.display = "flex";
+});
+
+function closeClearAquariumModal()
+{
+    clearAquariumModal.style.display = "none";
+}
+
+cancelClearAquarium.addEventListener("click", closeClearAquariumModal);
+clearAquariumModal.addEventListener("click", (e) => {
+
+    if (e.target === clearAquariumModal)
+    {
+        closeClearAquariumModal();
+    }
+});
+
+document.addEventListener("keydown", (e) => {
+
+    if (e.key === "Escape")
+    {
+        closeClearAquariumModal();
+    }
+});
+
+function clearAquarium()
+{
+    aquariumData = [];
+    aquariumItems.innerHTML = "";
+    foodLayer.innerHTML = "";
+    feedingTotal = 0;
+    selectedItem = null;
+    nextItemId = 1;
+    updateAquariumCounters();
+}
+
+confirmClearAquarium.addEventListener("click", () => {
+    
+    clearAquarium();
+    closeAquariumModal();
+});
