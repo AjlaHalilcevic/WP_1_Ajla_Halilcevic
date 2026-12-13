@@ -143,6 +143,11 @@ const zoneNames = {
     bottom: "Dno"
 };
 
+let aquariumData = [];
+let nextItemId = 1;
+let feedingTotal = 0;
+let selectedItem = null;
+
 function openAquariumModal(title, description, items, type)
 {
     aquariumModalTitle.textContent = title;
@@ -177,7 +182,25 @@ function openAquariumModal(title, description, items, type)
         }
 
         option.addEventListener("click", () => {
-            console.log("Odabrani element:", item.name);
+            
+            if (type === "fish")
+            {
+                addAquariumItem(item, "fish");
+            }
+            else if (type === "plant")
+            {
+                addAquariumItem(item, "plant");
+            }
+            else if (type === "background")
+            {
+                aquarium.style.backgroundImage =
+                    `url("${item.image}")`;
+            }
+            else if (type === "food")
+            {
+                console.log("Odabrana hrana:", item.name);
+            }
+
             closeAquariumModal();
         });
 
@@ -246,3 +269,250 @@ backgroundBtn.addEventListener("click", () => {
         "background"
     );
 });
+
+function addAquariumItem(item, type)
+{
+    const newItem = {
+        id: nextItemId++,
+        typeId: item.id,
+        type: type,
+        name: item.name,
+        image: item.image,
+        zone: item.zone || "bottom",
+        x: 0,
+        y: 0
+    };
+
+    aquariumData.push(newItem);
+    createAquariumElement(newItem);
+    updateAquariumCounters();
+}
+
+function createAquariumElement(item)
+{
+    const element = document.createElement("div");
+    element.className = "aquarium-item";
+    element.dataset.id = item.id;
+    element.title = item.name;
+
+    if (item.type === "fish")
+    {
+        element.classList.add("fish-item");
+    }
+    else
+    {
+        element.classList.add("plant-item");
+    }
+
+    const image = document.createElement("img");
+    image.src = item.image;
+    image.alt = item.name;
+    image.draggable = false;
+    element.appendChild(image);
+
+    const deleteBtn = document.createElement("button");
+    deleteBtn.type = "button";
+    deleteBtn.className = "aquarium-delete";
+    deleteBtn.textContent = "x";
+    deleteBtn.title = "Obriši " + item.name;
+    deleteBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        deleteAquariumItem(item.id);
+    });
+
+    element.appendChild(deleteBtn);
+    aquariumItems.appendChild(element);
+    setInitialPosition(element, item);
+    makeAquariumDraggable(element, item);
+    element.addEventListener("click", () => {
+        selectAquariumItem(element);
+    });
+}
+
+function setInitialPosition(element, item)
+{
+    const width = aquariumItems.clientWidth;
+    const height = aquariumItems.clientHeight;
+    const elementWidth = element.offsetWidth;
+    const elementHeight = element.offsetHeight;
+    const waterHeight = height * 0.90;
+    const zoneHeight = waterHeight / 3;
+
+    let minY = 0;
+    let maxY = 0;
+
+    if (item.type === "fish")
+    {
+        switch (item.zone)
+        {
+            case "surface":
+
+                minY = 10;
+                maxY = zoneHeight - elementHeight;
+                break;
+
+            case "middle":
+
+                minY = zoneHeight;
+                maxY = zoneHeight * 2 - elementHeight;
+                break;
+
+            case "bottom":
+
+                minY = zoneHeight * 2;
+                maxY = waterHeight - elementHeight;
+                break;
+        }
+
+        item.y = minY + Math.random() *
+            Math.max(0, maxY - minY);
+    }
+
+    else if (item.type === "plant")
+    {
+        item.y = height * 0.96 - elementHeight;
+    }
+
+    item.x = Math.random() *
+        Math.max(0, width - elementWidth);
+
+    item.y = Math.max(
+        0,
+        Math.min(item.y, height - elementHeight)
+    );
+
+    element.style.left = item.x + "px";
+    element.style.top = item.y + "px";
+}
+
+function updateAquariumCounters()
+{
+    const totalFish = aquariumData.filter(
+        item => item.type === "fish"
+    ).length;
+
+    const totalPlants = aquariumData.filter(
+        item => item.type === "plant"
+    ).length;
+
+    fishCount.textContent = totalFish;
+    plantCount.textContent = totalPlants;
+    feedingCount.textContent = feedingTotal;
+}
+
+function selectAquariumItem(element)
+{
+    if (selectedItem)
+    {
+        selectedItem.classList.remove("selected");
+    }
+
+    selectedItem = element;
+    selectedItem.classList.add("selected");
+}
+
+aquarium.addEventListener("click", (e) => {
+
+    if (!e.target.closest(".aquarium-item"))
+    {
+        if (selectedItem)
+        {
+            selectedItem.classList.remove("selected");
+            selectedItem = null;
+        }
+    }
+});
+
+function makeAquariumDraggable(element, item)
+{
+    let isDragging = false;
+    let offsetX = 0;
+    let offsetY = 0;
+
+    element.addEventListener("pointerdown", (e) => {
+
+        if (e.target.closest("button"))
+        {
+            return;
+        }
+        if (e.button !== 0)
+        {
+            return
+        }
+
+        e.preventDefault();
+        isDragging = true;
+        selectAquariumItem(element);
+
+        const rect = element.getBoundingClientRect();
+        offsetX = e.clientX - rect.left;
+        offsetY = e.clientY - rect.top;
+        element.setPointerCapture(e.pointerId);
+    });
+
+    element.addEventListener("pointermove", (e) => {
+
+        if (!isDragging)
+        {
+            return;
+        }
+
+        const rect = aquariumItems.getBoundingClientRect();
+        let x = e.clientX - rect.left - offsetX;
+        let y = e.clientY - rect.top - offsetY;
+
+        const maxX = Math.max(0, aquariumItems.clientWidth - element.offsetWidth);
+
+        const maxY = Math.max(0, aquariumItems.clientHeight - element.offsetHeight);
+        x = Math.max(0, Math.min(x, maxX));
+        y = Math.max(0, Math.min(y, maxY));
+        
+        element.style.left = x + "px";
+        element.style.top = y + "px";
+        item.x = x;
+        item.y = y;
+    });
+
+    function stopDragging()
+    {
+        isDragging = false;
+    }
+
+    element.addEventListener(
+        "pointerup",
+        stopDragging
+    );
+
+    element.addEventListener(
+        "pointercancel",
+        stopDragging
+    );
+
+    element.addEventListener(
+        "lostpointercapture",
+        stopDragging
+    );
+}
+
+function deleteAquariumItem(id)
+{
+    const element = aquariumItems.querySelector(
+        `[data-id="${id}"]`
+    );
+
+    if (element)
+    {
+        if (selectedItem === element)
+        {
+            selectedItem = null;
+        }
+
+        element.remove();
+    }
+
+    aquariumData = aquariumData.filter(
+        item => item.id !== id
+    );
+
+    updateAquariumCounters();
+}
